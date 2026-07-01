@@ -145,5 +145,11 @@ return {
             },
         })
         vim.lsp.enable("roslyn")
+
+        vim.lsp.config("gopls", {
+            capabilities = capabilities,
+            on_attach = on_attach,
+        })
+        vim.lsp.enable("gopls")
     end
 }

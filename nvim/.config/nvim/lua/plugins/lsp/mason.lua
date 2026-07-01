@@ -29,6 +29,7 @@ opts = {
         "clangd",
         "html",
         "tailwindcss",
+        "gopls",
     },
 
     automatic_enable = false,

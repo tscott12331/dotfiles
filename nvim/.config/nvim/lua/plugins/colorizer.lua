@@ -2,8 +2,16 @@ return {
     "catgoose/nvim-colorizer.lua",
     event = "BufReadPre",
     opts = { -- set to setup table
-        filetypes = { "css", "html", "jsx", "tsx" }, -- Filetype options.  Accepts table like `user_default_options`
-        buftypes = {}, -- Buftype options.  Accepts table like `user_default_options`
+        filetypes = { "js", "ts", "css", "html",
+            cmp_menu = {
+                always_update = true,
+            },
+            cmp_docs = {
+                always_update = true,
+            }
+        }, -- Filetype options.  Accepts table like `user_default_options`
+
+        buftypes = { ""; always_update = true }, -- Buftype options.  Accepts table like `user_default_options`
         -- Boolean | List of usercommands to enable.  See User commands section.
         user_commands = true, -- Enable all or some usercommands
         lazy_load = false, -- Lazily schedule buffer highlighting setup function
@@ -32,9 +40,9 @@ return {
             -- names, RGB, RGBA, RRGGBB, RRGGBBAA, AARRGGBB, rgb_fn, hsl_fn, oklch_fn
             -- css_fn = false, -- Enable all CSS *functions*: rgb_fn, hsl_fn, oklch_fn
             -- Tailwind colors.  boolean|'normal'|'lsp'|'both'.  True sets to 'normal'
-            tailwind = true, -- Enable tailwind colors
+            tailwind = 'both', -- Enable tailwind colors
             tailwind_opts = { -- Options for highlighting tailwind names
-                update_names = false, -- When using tailwind = 'both', update tailwind names from LSP results.  See tailwind section
+                update_names = true, -- When using tailwind = 'both', update tailwind names from LSP results.  See tailwind section
             },
             -- parsers can contain values used in `user_default_options`
             sass = { enable = false, parsers = { "css" } }, -- Enable sass colors

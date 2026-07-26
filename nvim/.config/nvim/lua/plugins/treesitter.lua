@@ -1,17 +1,11 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    build = function()
-        require("nvim-treesitter.install").update({ with_sync = true })()
-    end,
+    build = ":TSUpdate",
+    lazy = false,
+    branch = "main",
     config = function()
-        require'nvim-treesitter.configs'.setup {
-            ensure_installed = { "c", "lua", "vim", "rust", "tsx", "sql"},
-            auto_install = true,
-            highlight = {
-                enable = true,
-            }
-        }
-
+        local ts = require("nvim-treesitter")
+        local languages = { "c", "lua", "vim", "rust", "tsx", "sql", "go" }
+        ts.install(languages)
     end,
 }
-
